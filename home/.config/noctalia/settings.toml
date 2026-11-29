@@ -91,6 +91,24 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
 [osd]
 enabled = false
 
+[plugins]
+enabled = [ "batpacg/executable-provider" ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+    [[plugins.source]]
+    kind = "path"
+    location = "~/.local/share/noctalia/plugins"
+    name = "user"
+
 [shell]
 avatar_path = "/home/batpacg/Sync/pictures/capy-carbonara.jpg"
 corner_radius_scale = 0.0
@@ -141,6 +159,9 @@ directory = "/home/batpacg/Sync/pictures/Wallpapers"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/batpacg/Sync/pictures/Wallpapers/little-mage-sheep.jpg"
+
+[widget.clock]
+format = "{:%d/%m/%Y %H:%M}"
 
 [widget.sysmon]
 capsule = true
