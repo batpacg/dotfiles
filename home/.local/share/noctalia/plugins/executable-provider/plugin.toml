@@ -1,0 +1,41 @@
+id = "batpacg/executable-provider"
+name = "Executable Provider"
+version = "1.0.0"
+plugin_api = 3
+author = "batpacg"
+license = "MIT"
+icon = "folder-open"
+description = "Run an executable from the configured folders."
+tags = ["launcher"]
+# dependencies = ["sqlite3", "zed", "nohup"]
+
+# [[setting]]
+# key = "db_path"
+# type = "file"
+# label_key = "settings.db_path.label"
+# description_key = "settings.db_path.description"
+# default = "~/.local/share/zed/db/0-stable/db.sqlite"
+#
+# [[setting]]
+# key = "max_results"
+# type = "int"
+# label_key = "settings.max_results.label"
+# description_key = "settings.max_results.description"
+# default = 20
+# min = 1
+# max = 100
+#
+# [[setting]]
+# key = "new_window"
+# type = "bool"
+# label_key = "settings.new_window.label"
+# description_key = "settings.new_window.description"
+# default = false
+
+[[launcher_provider]]
+id = "provider"
+entry = "folder_provider.luau"
+prefix = "folder"
+glyph = "bolt"
+include_in_global_search = false
+debounce_ms = 0
