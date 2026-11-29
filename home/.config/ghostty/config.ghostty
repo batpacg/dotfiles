@@ -6,8 +6,8 @@ font-family             = "Iosevka Nerd Font"
 font-size               = 10.0
 font-style              = "Medium"
 font-style-italic       = "Medium Italic"
-font-style-bold         = "Heavy"
-font-style-bold-italic  = "Heavy Italic"
+font-style-bold         = "ExtraBold"
+font-style-bold-italic  = "ExtraBold Italic"
 
 font-feature = -calt
 font-feature = -liga
