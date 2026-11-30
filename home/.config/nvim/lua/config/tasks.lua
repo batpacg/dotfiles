@@ -27,6 +27,11 @@ local task_list = {
     end,
   },
 
+  ["Pandoc: compile to PDF w/Latex"] = {
+    cmd = "pandoc %:r.md -o %:r.pdf -V geometry:margin=2cm",
+    ft = { "markdown" },
+  },
+
   ["Web: live-server in CWD"] = {
     ft = { "html", "css", "javascript", "typescript" },
     cmd = "live-server",
