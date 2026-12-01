@@ -104,6 +104,7 @@ pacman_documents=(
 	zathura-djvu
 	zathura-pdf-mupdf
 	typst
+	pandoc
 	libreoffice
 )
 

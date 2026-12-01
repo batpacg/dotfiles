@@ -28,7 +28,16 @@ local task_list = {
   },
 
   ["Pandoc: compile to PDF w/Latex"] = {
-    cmd = "pandoc %:r.md -o %:r.pdf --pdf-engine=xelatex -V geometry:margin=2cm",
+    -- https://pandoc.org/demos.html
+    cmd = table.concat({
+      "pandoc",
+      "%:r.md",
+      "-o %:r.pdf",
+      "--pdf-engine=typst",
+      "--toc",
+      -- "-V geometry:margin=2cm",
+      -- "-V fontsize=10pt",
+    }, " "),
     ft = { "markdown" },
   },
 
