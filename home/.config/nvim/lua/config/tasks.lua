@@ -28,7 +28,7 @@ local task_list = {
   },
 
   ["Pandoc: compile to PDF w/Latex"] = {
-    cmd = "pandoc %:r.md -o %:r.pdf -V geometry:margin=2cm",
+    cmd = "pandoc %:r.md -o %:r.pdf --pdf-engine=xelatex -V geometry:margin=2cm",
     ft = { "markdown" },
   },
 
