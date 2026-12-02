@@ -1,0 +1,17 @@
+id = "batpacg/executable-provider"
+name = "Executable Provider"
+version = "1.0.0"
+plugin_api = 3
+author = "batpacg"
+license = "MIT"
+icon = "folder-open"
+description = "Run an executable."
+tags = ["launcher"]
+
+[[launcher_provider]]
+id = "provider"
+entry = "provider.luau"
+prefix = "ex"
+glyph = "bolt"
+include_in_global_search = true
+debounce_ms = 0
