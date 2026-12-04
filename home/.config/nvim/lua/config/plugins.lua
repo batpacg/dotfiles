@@ -481,6 +481,8 @@ add {
   opts = {
     processor = "magick_cli",
     max_width_window_percentage = 80,
+    window_overlap_clear_enabled = true,
+    editor_only_render_when_focused = true,
     tmux_show_only_in_active_window = true,
   },
 }
