@@ -1,0 +1,78 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "bindings": {
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight",
+
+      "alt-shift-h": "workspace::SwapPaneLeft",
+      "alt-shift-j": "workspace::SwapPaneDown",
+      "alt-shift-k": "workspace::SwapPaneUp",
+      "alt-shift-l": "workspace::SwapPaneRight",
+
+      "ctrl-j": "terminal_panel::Toggle",
+
+      "ctrl-p": "command_palette::Toggle",
+    },
+  },
+
+  {
+    "context": "extension == md",
+    "bindings": {
+      "ctrl-e": "markdown::OpenPreview",
+    },
+  },
+  {
+    "context": "MarkdownPreview",
+    "bindings": {
+      "ctrl-e": "markdown::CloseAndReturnToEditor",
+    },
+  },
+
+  {
+    "context": "ProjectPanel",
+    "bindings": {
+      "space e": "project_panel::Toggle",
+    },
+  },
+
+  {
+    "context": "vim_mode == normal || InvalidItem || EmptyPane || MarkdownPreview",
+    "bindings": {
+      "space e": "project_panel::Toggle",
+
+      "ctrl-s": "workspace::Save",
+
+      "space w s": "pane::SplitDown",
+      "space w v": "pane::SplitRight",
+      "space w d": "workspace::CloseWindow",
+      "space w q": "workspace::CloseWindow",
+
+      "space , k": "zed::OpenKeymapFile",
+
+      "s": null,
+      "s o": "workspace::Open",
+      "s f": "file_finder::Toggle",
+      "s w": "pane::DeploySearch",
+
+      "x": null,
+
+      // Buffer ---------------------------------------------------
+      "shift-l": "pane::ActivateNextItem",
+      "shift-h": "pane::ActivatePreviousItem",
+      "space d": "pane::CloseActiveItem",
+      "space ctrl-d": "pane::CloseOtherItems",
+
+      // Local Existance ------------------------------------------
+      ", f": "editor::Format",
+    },
+  },
+]

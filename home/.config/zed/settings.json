@@ -1,0 +1,163 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "soft_wrap": "bounded",
+  "allow_rewrap": "in_comments",
+  "show_wrap_guides": true,
+  "preferred_line_length": 81,
+  "vim_mode": true,
+  "vim": {
+    "cursor_shape": {
+      "insert": "bar",
+    },
+    "gdefault": true,
+    "use_smartcase_find": true,
+  },
+
+  "soft_wrap_indent": "extra_two",
+  "show_whitespaces": "all",
+  "completion_menu_item_kind": "symbol",
+  "completion_menu_scrollbar": "auto",
+  "inlay_hints": {
+    "show_background": false,
+    "enabled": false,
+  },
+  "colorize_brackets": false,
+  "use_smartcase_search": true,
+  "status_bar": {
+    "show_active_file": false,
+  },
+  "tab_bar": {
+    "show_pinned_tabs_in_separate_row": false,
+  },
+  "tabs": {
+    "file_icons": false,
+    "git_status": false,
+  },
+  "bottom_dock_layout": "contained",
+  "window_decorations": "client",
+  "close_panel_on_toggle": true,
+  "zoomed_padding": true,
+  "active_pane_modifiers": {
+    "border_size": 0.0,
+  },
+  "proxy": "",
+  "indent_guides": {
+    "enabled": false,
+  },
+  "vertical_scroll_margin": 100.0,
+  "search": {
+    "center_on_match": true,
+    "regex": true,
+    "button": true,
+  },
+  "preview_tabs": {
+    "enable_preview_from_file_finder": true,
+    "enable_preview_from_project_panel": true,
+  },
+  "title_bar": {
+    "show_branch_name": true,
+    "show_worktree_name": true,
+    "show_onboarding_banner": true,
+    "show_sign_in": true,
+    "show_user_menu": true,
+    "show_user_picture": false,
+    "show_menus": false,
+    "open_menus_on_hover": false,
+    "show_branch_status_icon": true,
+    "show_project_items": true,
+  },
+  "ui_font_size": 13.5,
+  "ui_font_family": "Iosevka Nerd Font",
+  "buffer_font_size": 12.5,
+  "buffer_font_family": "Iosevka Nerd Font",
+  "disable_ai": false,
+
+  "rounded_selection": false,
+  "text_rendering_mode": "platform_default",
+  "use_system_prompts": false,
+  "use_system_path_prompts": false,
+  "on_last_window_closed": "quit_app",
+  "on_new_window": "launchpad",
+  "when_closing_with_no_tabs": "close_window",
+  "buffer_font_features": {
+    "calt": false,
+  },
+  "wrap_guides": [81],
+  "markdown_preview": {
+    "code_font_family": "Iosevka Nerd Font",
+  },
+  "buffer_font_weight": 400.0,
+  "cli_default_open_behavior": "existing_window",
+  "base_keymap": "SublimeText",
+  "buffer_line_height": "standard",
+  "project_panel": {
+    "button": true,
+    "entry_spacing": "standard",
+    "auto_open": {
+      "on_create": false,
+      "on_paste": false,
+      "on_drop": false,
+    },
+    "bold_folder_labels": true,
+    "starts_open": false,
+    "indent_size": 16.0,
+    "dock": "left",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "agent": {
+    "threads_sidebar": {
+      "auto_open": false,
+      "default_width": 240.0,
+    },
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+  "ensure_final_newline_on_save": false,
+  "session": {
+    "trust_all_worktrees": true,
+  },
+
+  "theme": "Gruvbox Material",
+  "theme_overrides": {
+    "Gruvbox Material": {
+      "editor.invisible": "#404040",
+    },
+  },
+  "icon_theme": "Zed (Default)",
+  "cursor_blink": false,
+
+  "terminal": {
+    "toolbar": { "breadcrumbs": false },
+    "copy_on_select": true,
+    "env": {
+      "ZED": "True",
+    },
+    "show_count_badge": true,
+    "starts_open": false,
+    "font_size": 12.5,
+    "font_family": "Iosevka Nerd Font",
+    "blinking": "off",
+  },
+
+  "languages": {
+    "Markdown": {
+      "show_whitespaces": "none",
+    },
+  },
+}
