@@ -7,6 +7,12 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "git": {
+    "inline_blame": {
+      "delay_ms": 200,
+      "location": "status_bar"
+    }
+  },
   "edit_predictions": {
     "allow_data_collection": "no"
   },
@@ -138,13 +144,21 @@
     "trust_all_worktrees": true,
   },
 
-  "theme": "Gruvbox Material",
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "Gruvbox Material"
+  },
   "theme_overrides": {
     "Gruvbox Material": {
       "editor.invisible": "#404040",
     },
   },
-  "icon_theme": "Material Icon Theme",
+  "icon_theme": {
+    "mode": "light",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme"
+  },
   "cursor_blink": false,
 
   "terminal": {

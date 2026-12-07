@@ -220,6 +220,7 @@ add {
   -- Because of vim.ui.select wrapper, fzf-lua needs to run on startup.
   lazy = false,
   keys = {
+    { "<C-f>", ":FzfLua files<CR>" },
     { "sf", ":FzfLua files<CR>" },
     { "sw", ":FzfLua live_grep<CR>" },
     { "s/", ":FzfLua blines<CR>" },

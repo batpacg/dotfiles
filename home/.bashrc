@@ -267,7 +267,7 @@ bind '"\C-o": "open_file_in_editor; clear\n"'
 
 # Plugins ======================================================================
 
-if command -v tmux > /dev/null && [ -z "$(tmux list-clients -t main)" ] && [ -z "$ZED" ]; then
+if command -v tmux > /dev/null && [ -z "$(tmux list-clients -t main)" ] && [ -z "$ZED" ] && [ -z "$TMUX" ]; then
 	tmux new-session -A -s main
 fi
 
