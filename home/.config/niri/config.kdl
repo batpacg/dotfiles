@@ -11,8 +11,8 @@ prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d__%H-%M-%S.png"
 spawn-at-startup "noctalia"
 
-spawn-at-startup "ghostty"
 spawn-at-startup "zen-browser"
+spawn-at-startup "ghostty"
 
 hotkey-overlay {
   skip-at-startup
