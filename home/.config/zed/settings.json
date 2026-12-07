@@ -7,6 +7,9 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "edit_predictions": {
+    "allow_data_collection": "no"
+  },
   "soft_wrap": "bounded",
   "allow_rewrap": "in_comments",
   "show_wrap_guides": true,
@@ -37,7 +40,7 @@
     "show_pinned_tabs_in_separate_row": false,
   },
   "tabs": {
-    "file_icons": false,
+    "file_icons": true,
     "git_status": false,
   },
   "bottom_dock_layout": "contained",
@@ -126,6 +129,8 @@
     "model_parameters": [],
   },
   "git_panel": {
+    "show_count_badge": true,
+    "file_icons": true,
     "dock": "left",
   },
   "ensure_final_newline_on_save": false,
@@ -139,7 +144,7 @@
       "editor.invisible": "#404040",
     },
   },
-  "icon_theme": "Zed (Default)",
+  "icon_theme": "Material Icon Theme",
   "cursor_blink": false,
 
   "terminal": {

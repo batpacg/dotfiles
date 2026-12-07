@@ -11,6 +11,9 @@ prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d__%H-%M-%S.png"
 spawn-at-startup "noctalia"
 
+spawn-at-startup "ghostty"
+spawn-at-startup "zen-browser"
+
 hotkey-overlay {
   skip-at-startup
 }
@@ -82,7 +85,7 @@ input {
 // output "eDP-1" {
 //   // Uncomment this line to disable this output.
 //   // off
-// 
+//
 //   // Resolution and, optionally, refresh rate of the output.
 //   // The format is "<width>x<height>" or "<width>x<height>@<refresh rate>".
 //   // If the refresh rate is omitted, niri will pick the highest refresh rate
@@ -90,14 +93,14 @@ input {
 //   // If the mode is omitted altogether or is invalid, niri will pick one automatically.
 //   // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
 //   mode "1920x1080@60"
-// 
+//
 //   // You can use integer or fractional scale, for example use 1.5 for 150% scale.
 //   scale 2
-// 
+//
 //   // Transform allows to rotate the output counter-clockwise, valid values are:
 //   // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
 //   transform "normal"
-// 
+//
 //   // Position of the output in the global coordinate space.
 //   // This affects directional monitor actions like "focus-monitor-left", and cursor movement.
 //   // The cursor can only move between directly adjacent outputs.
@@ -185,6 +188,10 @@ animations {
 
 // Window-Rules ================================================================
 // https://yalter.github.io/niri/Configuration:-Window-Rules
+
+window-rule {
+  tiled-state true
+}
 
 window-rule {
   match title=r#" - Schematic Editor$"#
