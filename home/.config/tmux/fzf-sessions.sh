@@ -13,10 +13,12 @@ accept_action="transform:[ -z {} ] && echo 'print($query_id{q})+accept' || echo 
 selection="$(
 	tmux \
 		list-sessions \
-		-F "#{session_name}" \
+		-F "#{session_name}: #{session_stack}" \
 		-f "#{!=:$(tmux display -p -F "#{session_name}"),#{session_name}}" |
 		fzf --reverse \
 			--footer "No selection creates a session." \
+			--delimiter ':' \
+			--accept-nth=1 \
 			--bind enter:"$accept_action" \
 			--bind ctrl-m:"$accept_action" \
 			--prompt 'Session Name » ' \
