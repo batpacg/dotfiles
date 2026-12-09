@@ -34,6 +34,41 @@ local add = function(args)
 end
 
 add {
+  "olimorris/codecompanion.nvim",
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+    "nvim-treesitter/nvim-treesitter",
+  },
+  version = "^19.0.0",
+  opts = {
+    interactions = {
+      chat = {
+        adapter = "claude_code",
+        opts = {
+          prompt_decorator = function(message, _, _)
+            return string.format([[#{buffers} %s]], message)
+          end,
+        },
+      },
+      inline = {
+        adapter = "claude_code",
+      },
+    },
+    adapters = {
+      acp = {
+        claude_code = function()
+          return require("codecompanion.adapters").extend("claude_code", {
+            env = {
+              CLAUDE_CODE_OAUTH_TOKEN = "file:~/.claude-token",
+            },
+          })
+        end,
+      },
+    },
+  },
+}
+
+add {
   "kristijanhusak/vim-dadbod-ui",
   dependencies = {
     {
@@ -221,15 +256,15 @@ add {
   lazy = false,
   keys = {
     { "<C-f>", ":FzfLua files<CR>" },
-    { "sf", ":FzfLua files<CR>" },
-    { "sw", ":FzfLua live_grep<CR>" },
-    { "s/", ":FzfLua blines<CR>" },
-    { "sh", ":FzfLua help_tags<CR>" },
-    { "sa", ":FzfLua builtin<CR>" },
-    { "sc", ":FzfLua zoxide<CR>" },
-    { "so", ":FzfLua nvim_options<CR>" },
-    { "sj", ":FzfLua buffers<CR>" },
-    { "sm", ":FzfLua manpages<CR>" },
+    { "sf",    ":FzfLua files<CR>" },
+    { "sw",    ":FzfLua live_grep<CR>" },
+    { "s/",    ":FzfLua blines<CR>" },
+    { "sh",    ":FzfLua help_tags<CR>" },
+    { "sa",    ":FzfLua builtin<CR>" },
+    { "sc",    ":FzfLua zoxide<CR>" },
+    { "so",    ":FzfLua nvim_options<CR>" },
+    { "sj",    ":FzfLua buffers<CR>" },
+    { "sm",    ":FzfLua manpages<CR>" },
     {
       "s.",
       function()
@@ -341,6 +376,11 @@ add {
 
 add {
   "lewis6991/gitsigns.nvim",
+  keys = {
+    { mode = "x", "<Leader>gs", "<CMD>Gitsigns stage_hunk<CR>" },
+    { mode = "n", "<Leader>gn", "<CMD>Gitsigns next_hunk<CR>" },
+    { mode = "n", "<Leader>gp", "<CMD>Gitsigns prev_hunk<CR>" },
+  },
   opts = {},
 }
 
