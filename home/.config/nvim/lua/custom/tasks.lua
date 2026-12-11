@@ -100,9 +100,8 @@ M.run_task = function(task)
   M.state.task = tk
 
   local winnr = M.window(tk, bufnr, last_bufnr)
-  vim.api.nvim_win_call(winnr, function()
-    vim.cmd "normal G"
-  end)
+  local total_lines = vim.api.nvim_buf_line_count(bufnr)
+  vim.api.nvim_win_set_cursor(winnr, { total_lines, 0 })
 end
 
 M.window = function(tk, bufnr, last_bufnr)
