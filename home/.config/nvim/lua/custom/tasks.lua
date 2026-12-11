@@ -99,7 +99,10 @@ M.run_task = function(task)
   end)
   M.state.task = tk
 
-  M.window(tk, bufnr, last_bufnr)
+  local winnr = M.window(tk, bufnr, last_bufnr)
+  vim.api.nvim_win_call(winnr, function()
+    vim.cmd "normal G"
+  end)
 end
 
 M.window = function(tk, bufnr, last_bufnr)
@@ -109,7 +112,7 @@ M.window = function(tk, bufnr, last_bufnr)
     if vim.api.nvim_win_get_buf(win) == last_bufnr then
       vim.api.nvim_win_set_buf(win, bufnr)
       vim.api.nvim_buf_delete(last_bufnr, {})
-      return
+      return win
     end
   end
 
@@ -126,6 +129,8 @@ M.window = function(tk, bufnr, last_bufnr)
   vim.wo[winnr].winbar = ""
   vim.wo[winnr].winfixheight = true
   vim.wo[winnr].winfixwidth = true
+
+  return winnr
 end
 
 M.run_task_list = function(task_list)
