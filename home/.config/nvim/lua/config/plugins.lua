@@ -376,6 +376,7 @@ add {
 
 add {
   "lewis6991/gitsigns.nvim",
+  lazy = false,
   keys = {
     { mode = "x", "<Leader>gs", "<CMD>Gitsigns stage_hunk<CR>" },
     { mode = "n", "<Leader>gn", "<CMD>Gitsigns next_hunk<CR>" },

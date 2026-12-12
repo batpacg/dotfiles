@@ -194,6 +194,11 @@ window-rule {
 }
 
 window-rule {
+  match app-id="qemu-system-gnuarmeclipse"
+  open-floating false
+}
+
+window-rule {
   match title=r#" - Schematic Editor$"#
   match title=r#" - AC Bode[0-9]*$"#
   open-floating false
