@@ -269,15 +269,16 @@ bind '"\C-o": "open_file_in_editor; clear\n"'
 
 if
 	command -v tmux > /dev/null &&
-		[ -z "$(tmux has-session -t main 2> /dev/null)" ] &&
+		[ -z "$(tmux list-clients -t main)" ] &&
 		[ -z "$ZED" ] &&
 		[ -z "$TMUX" ]
 then
 	tmux new-session -A -s main
 fi
 
-eval "$(fzf --bash)"
-eval "$(direnv hook bash)"
-eval "$(zoxide init bash)"
-command -v z > /dev/null 2>&1 && alias cd="z"
-_ZO_DOCTOR=0
+command -v fzf > /dev/null && eval "$(fzf --bash)"
+
+if command -v zoxide > /dev/null; then
+	eval "$(zoxide init bash)"
+	alias cd="z"
+fi

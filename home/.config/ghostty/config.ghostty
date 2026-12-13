@@ -27,6 +27,9 @@ window-padding-y       = 1
 window-vsync           = false
 window-decoration      = none
 
+quick-terminal-position = center
+quick-terminal-size = 33%,1038px
+
 keybind = clear
 
 keybind = alt+comma=reload_config
