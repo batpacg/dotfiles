@@ -9,49 +9,52 @@
 vim.opt.number         = true
 vim.opt.relativenumber = false
 vim.opt.cursorline     = false
-vim.opt.wrap           = false
 vim.opt.linebreak      = true
 vim.opt.scrolloff      = 999
 -- vim.opt.sidescrolloff  = 8
 vim.opt.modeline       = true
 vim.opt.gdefault       = true
+vim.opt.wrap           = true
+vim.opt.breakindent    = true
+vim.opt.showbreak      = ">>"
+vim.opt.breakindentopt:append("shift:2,sbr")
 
 -- Identation ------------------------------------------------------------------
 
-vim.opt.tabstop        = 2
-vim.opt.shiftwidth     = 2
-vim.opt.softtabstop    = 2
-vim.opt.expandtab      = true
-vim.opt.smartindent    = true
-vim.opt.autoindent     = true
+vim.opt.tabstop       = 2
+vim.opt.shiftwidth    = 2
+vim.opt.softtabstop   = 2
+vim.opt.expandtab     = true
+vim.opt.smartindent   = true
+vim.opt.autoindent    = true
 
 -- Search ----------------------------------------------------------------------
 
-vim.opt.ignorecase     = true
-vim.opt.smartcase      = true
-vim.opt.hlsearch       = true
-vim.opt.incsearch      = true
-vim.opt.grepprg        = "rg --vimgrep -uu --follow --hidden"
+vim.opt.ignorecase    = true
+vim.opt.smartcase     = true
+vim.opt.hlsearch      = true
+vim.opt.incsearch     = true
+vim.opt.grepprg       = "rg --vimgrep -uu --follow --hidden"
 
 -- Appearance ------------------------------------------------------------------
 
-vim.opt.termguicolors  = true
-vim.opt.guicursor      = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:block-TermCursor"
-vim.opt.signcolumn     = "yes"
-vim.opt.colorcolumn    = "81"
-vim.opt.showmatch      = true
-vim.opt.matchtime      = 2
-vim.opt.cmdheight      = 1
-vim.opt.laststatus     = 2
-vim.opt.completeopt    = "menuone,noinsert,noselect"
-vim.opt.showmode       = false
-vim.opt.ruler          = false
-vim.opt.pumheight      = 10
-vim.opt.pumblend       = 10
-vim.opt.winblend       = 0
-vim.opt.lazyredraw     = true
-vim.opt.synmaxcol      = 300
-vim.opt.conceallevel   = 1
+vim.opt.termguicolors = true
+vim.opt.guicursor     = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:block-TermCursor"
+vim.opt.signcolumn    = "yes"
+vim.opt.colorcolumn   = "81"
+vim.opt.showmatch     = true
+vim.opt.matchtime     = 2
+vim.opt.cmdheight     = 1
+vim.opt.laststatus    = 2
+vim.opt.completeopt   = "menuone,noinsert,noselect"
+vim.opt.showmode      = false
+vim.opt.ruler         = false
+vim.opt.pumheight     = 10
+vim.opt.pumblend      = 10
+vim.opt.winblend      = 0
+vim.opt.lazyredraw    = true
+vim.opt.synmaxcol     = 300
+vim.opt.conceallevel  = 1
 vim.opt.concealcursor:remove("n")
 
 -- Whitespaces -----------------------------------------------------------------
