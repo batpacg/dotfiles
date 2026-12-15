@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+target="$1"
+
+if [ -d "$target" ]; then
+	zip -r "$target".zip "$target" --exclude \*.git\*
+else
+	zip -r "$target".zip "$target"
+fi
