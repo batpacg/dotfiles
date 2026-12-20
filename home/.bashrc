@@ -162,7 +162,7 @@ tfont() {
 	done
 }
 
-export FZF_DEFAULT_OPTS="--reverse --ansi --prompt='» '"
+export FZF_DEFAULT_OPTS="--reverse --ansi --prompt='» ' --preview-border sharp"
 
 fe() {
 	local selected

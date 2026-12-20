@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+# Version=1.4
+Name=default
+# Comment=default
+Keywords=GUI;
+Categories=GUI;;
+# Icon=path_orxname
+Exec=default
+# Actions=
+# MimeType=
+Terminal=false
+StartupNotify=true
+# StartupWMClass=default

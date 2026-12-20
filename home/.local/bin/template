@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -e
+
+TEMPLATE_DIR="${TEMPLATE_DIR:-"$HOME/.config/templates"}"
+
+usage() {
+	local me
+	me="$(basename "${BASH_SOURCE[0]}")"
+	echo -e "\033[1mUsage:\033[0m $me <template name> [out path]"
+}
+
+main() {
+	local template_path out
+	if [ $# -ge 3 ]; then
+		usage
+		exit 1
+	fi
+	if [ $# -eq 1 ]; then
+		out="."
+	elif [ $# -eq 0 ]; then
+		template_path="$(
+			find -L "$TEMPLATE_DIR" -mindepth 1 -maxdepth 1 |
+				fzf --delimiter '/' \
+					--with-nth '-1' \
+					--preview '[ -d {} ] && tree {} || less {}'
+		)"
+		if [ -L "$template_path" ]; then
+			template_path="$(readlink -f "$template_path")"
+		fi
+		out="."
+	else
+		out="$2"
+	fi
+
+	cp -fbrv "$template_path" "$out"
+}
+
+main "$@"
