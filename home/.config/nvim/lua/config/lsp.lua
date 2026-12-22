@@ -5,17 +5,18 @@
 
 -- local lspconfig = require "lspconfig"
 local nonels = require "null-ls"
+local blink_cmp = require "blink.cmp"
 
--- Options =====================================================================
+-- = LSP Config ================================================================
 
 local LspConfig = {}
 
 LspConfig.default = {
-  capabilities = require("blink.cmp").get_lsp_capabilities(),
+  capabilities = blink_cmp.get_lsp_capabilities(),
 }
 
 LspConfig.default.capabilities.textDocument.completion.completionItem.snippetSupport =
-  true
+    true
 
 LspConfig.servers = {
   ["vhdl_ls"] = {},
@@ -49,7 +50,7 @@ LspConfig.servers = {
       "xml",
     },
   },
-  ["ts_ls"] = {},
+  ["tsc"] = {},
   ["tailwindcss"] = {},
   ["cssls"] = {},
 
@@ -73,6 +74,21 @@ LspConfig.servers = {
 
   ["tombi"] = {},
 }
+
+vim.lsp.config("*", {
+  capabilities = LspConfig.default.capabilities,
+})
+
+for name, opts in pairs(LspConfig.servers) do
+  if opts ~= {} then
+    vim.lsp.config(name, opts)
+  end
+  vim.lsp.enable(name)
+end
+
+vim.diagnostic.config { float = { border = "single", source = true } }
+
+-- = None LS ===================================================================
 
 local NoneLS = {}
 
@@ -99,23 +115,6 @@ NoneLS.formatters = {
   ["shfmt"] = { extra_args = { "-ci", "-sr" } },
 }
 
--- lsp-config setup ============================================================
-
-vim.lsp.config("*", {
-  capabilities = LspConfig.default.capabilities,
-})
-
-for name, opts in pairs(LspConfig.servers) do
-  if opts ~= {} then
-    vim.lsp.config(name, opts)
-  end
-  vim.lsp.enable(name)
-end
-
-vim.diagnostic.config { float = { border = "single", source = true } }
-
--- none-ls setup ===============================================================
-
 local nonels_sources = {}
 
 for name, opts in pairs(NoneLS.formatters) do
@@ -128,7 +127,7 @@ end
 
 nonels.setup { sources = nonels_sources }
 
--- Keymaps =====================================================================
+-- = Keymaps ===================================================================
 
 vim.api.nvim_create_autocmd("LspAttach", {
   desc = "LSP Attach",
