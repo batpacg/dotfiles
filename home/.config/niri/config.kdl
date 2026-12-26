@@ -117,11 +117,6 @@ output "DP-2" {
   mode "2560x1440@180.002"
 }
 
-// output "HDMI-A-1" {
-//   mode "2560x1080@60"
-// }
-
-
 // Layout ======================================================================
 // https://yalter.github.io/niri/Configuration:-Layout
 

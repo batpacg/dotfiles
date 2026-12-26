@@ -16,7 +16,7 @@ LspConfig.default = {
 }
 
 LspConfig.default.capabilities.textDocument.completion.completionItem.snippetSupport =
-    true
+  true
 
 LspConfig.servers = {
   ["vhdl_ls"] = {},
@@ -79,11 +79,11 @@ vim.lsp.config("*", {
   capabilities = LspConfig.default.capabilities,
 })
 
-for name, opts in pairs(LspConfig.servers) do
-  if opts ~= {} then
-    vim.lsp.config(name, opts)
+for server_name, server_opts in pairs(LspConfig.servers) do
+  if server_opts ~= {} then
+    vim.lsp.config(server_name, server_opts)
   end
-  vim.lsp.enable(name)
+  vim.lsp.enable(server_name)
 end
 
 vim.diagnostic.config { float = { border = "single", source = true } }
