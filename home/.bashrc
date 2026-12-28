@@ -199,6 +199,33 @@ ghdo() {
 	gh pr ready "$id" && gh pr review -a "$id" && gh pr merge -s "$id"
 }
 
+g() {
+	if [ $# -eq 0 ]; then
+		git
+		return 0
+	fi
+
+	local subcmd
+	subcmd="$1"
+	shift
+
+	if git "$subcmd" --help > /dev/null 2>&1; then
+		git "$subcmd" "$@"
+	elif gh "$subcmd" --help > /dev/null 2>&1; then
+		gh "$subcmd" "$@"
+	else
+		printf 'Not a subcommand in both git or gh.\n' >&2
+		return 1
+	fi
+}
+
+oscl() {
+	# O base64 lê do stdin por padrão. O td -d '\n' tira as newlines que o base64
+	# coloca, não as do texto original. O base64 adiciona newlines
+	# automaticamente por uma questão histórica a cada 76 caracteres.
+	printf '\033]52;c;%s\a' "$(base64 | tr -d '\n')"
+}
+
 # Prompt =======================================================================
 
 # shopt -s checkwinsize
