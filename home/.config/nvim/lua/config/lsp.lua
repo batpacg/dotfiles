@@ -6,6 +6,43 @@
 -- local lspconfig = require "lspconfig"
 local nonels = require "null-ls"
 local blink_cmp = require "blink.cmp"
+local mr = require "mason-registry"
+
+-- = Mason =====================================================================
+
+local mason_get_package_name_from_alias = function(alias)
+  for _, spec in ipairs(mr.get_all_package_specs()) do
+    if spec.neovim then
+      if spec.neovim.lspconfig == alias then
+        return spec.name
+      end
+    end
+  end
+  return nil
+end
+
+local mason_get_package_alias_from_name = function(name)
+  local spec = mr.get_package(name).spec
+  return spec.neovim and spec.neovim.lspconfig or nil
+end
+
+vim.api.nvim_create_user_command("MasonAlias2Name", function(args)
+  local name = mason_get_package_name_from_alias(args.args)
+  if name then
+    print(name)
+  else
+    print "There is no package with this alias."
+  end
+end, { nargs = 1 })
+
+vim.api.nvim_create_user_command("MasonName2Alias", function(args)
+  local alias = mason_get_package_alias_from_name(args.args)
+  if alias ~= nil then
+    print(alias)
+  else
+    print "There is no package with this name or the package has no alias."
+  end
+end, { nargs = 1 })
 
 -- = LSP Config ================================================================
 
@@ -16,7 +53,7 @@ LspConfig.default = {
 }
 
 LspConfig.default.capabilities.textDocument.completion.completionItem.snippetSupport =
-  true
+    true
 
 LspConfig.servers = {
   ["vhdl_ls"] = {},
@@ -51,7 +88,6 @@ LspConfig.servers = {
     },
   },
   ["tsc"] = {},
-  ["tailwindcss"] = {},
   ["cssls"] = {},
 
   ["clangd"] = {
@@ -126,6 +162,17 @@ for name, opts in pairs(NoneLS.formatters) do
 end
 
 nonels.setup { sources = nonels_sources }
+
+vim.api.nvim_create_user_command("LspInstallConfigured", function()
+  local servers = {}
+  for alias, _ in pairs(LspConfig.servers) do
+    table.insert(servers, mason_get_package_name_from_alias(alias))
+  end
+  for name, _ in pairs(NoneLS.formatters) do
+    table.insert(servers, name)
+  end
+  vim.cmd("MasonInstall " .. table.concat(servers, " "))
+end, { nargs = 0 })
 
 -- = Keymaps ===================================================================
 

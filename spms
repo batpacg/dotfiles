@@ -78,8 +78,9 @@ pacman_gui=(
 	breeze-gtk
 	breeze-icons
 	adw-gtk-theme
-	nautilus
-	fuzzel
+	# nautilus
+	# fuzzel
+	luciole
 	feh
 )
 
@@ -118,6 +119,7 @@ pacman_audio=(
 pacman_extra=(
 	scrcpy
 	flatpak
+	fuse2
 )
 
 pacman_development=(
