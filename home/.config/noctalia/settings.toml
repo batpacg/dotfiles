@@ -6,7 +6,7 @@ enable_overdrive = true
 [bar.default]
 capsule_padding = 4.0
 capsule_radius = 0
-capsule_thickness = 0.74999998696148396
+capsule_thickness = 0.75
 center = [
     "session",
     "launcher",
@@ -43,7 +43,7 @@ concave_edge_corners = false
 icon_size = 32
 item_spacing = 0
 launcher_position = "start"
-magnification_scale = 1.2500000037252903
+magnification_scale = 1.25
 main_axis_padding = 8
 pinned = [ "zen", "org.pwmt.zathura", "com.mitchellh.ghostty", "org.gnome.Nautilus" ]
 position = "top"
@@ -106,7 +106,7 @@ enabled = [ "batpacg/executable-provider" ]
 
     [[plugins.source]]
     kind = "path"
-    location = "~/.local/share/noctalia/plugins"
+    location = "~/.config/noctalia/plugins"
     name = "user"
 
 [shell]
@@ -172,5 +172,5 @@ stat = "gpu_temp"
 anchor = true
 capsule_radius = 0
 group_by_workspace = true
-icon_scale = 1.5000000000000002
+icon_scale = 1.5
 item_spacing = 9
