@@ -296,8 +296,9 @@ bind '"\C-o": "open_file_in_editor; clear\n"'
 
 if
 	command -v tmux > /dev/null &&
-		[ -z "$(tmux list-clients -t main)" ] &&
+		[ -z "$(tmux list-clients -t main 2> /dev/null)" ] &&
 		[ -z "$ZED" ] &&
+		[ "$TERM" != "xterm-rex" ] &&
 		[ -z "$TMUX" ]
 then
 	tmux new-session -A -s main

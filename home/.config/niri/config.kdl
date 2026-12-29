@@ -89,7 +89,7 @@ input {
 
 layout {
   gaps 5
-  center-focused-column "always"
+  center-focused-column "never"
   default-column-display "tabbed"
   default-column-width { proportion 0.33333; }
   preset-column-widths {
