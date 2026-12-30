@@ -1,0 +1,10 @@
+default: quiet-check && reload
+
+check:
+  @rex config check
+
+quiet-check:
+  @rex config check | { awk '/^[^ ]/'; echo '  ...'; }
+
+reload:
+  @rex config reload
