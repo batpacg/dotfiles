@@ -23,7 +23,15 @@ create_float_action("lazygit", "Open layzgit", { "lazygit" })
 create_float_action("rex_api_list", "Open rex api list", {
   "sh",
   "-c",
-  "rex api list | fzf --reverse",
+  [[
+  rex api list |
+    fzf \
+      --reverse \
+      --accept-nth 1 \
+      --preview 'rex api describe {1}' \
+      --preview-window bottom \
+      --preview-border sharp
+  ]],
 })
 create_float_action("rex_client_actions", "Open rex client actions", {
   "sh",
@@ -54,11 +62,12 @@ rex.bind("alt+l", "pane.focus", { direction = "right" })
 rex.bind("alt+pageup", "pane.scroll", { lines = -20 })
 rex.bind("alt+pagedown", "pane.scroll", { lines = 20 })
 
-rex.bind("ctrl+space>space", "pane.actions")
-rex.bind("ctrl+space>f", "client.search")
-rex.bind("ctrl+space>[", "pane.copy_mode")
+rex.bind("ctrl+;>space", "pane.actions")
+rex.bind("ctrl+;>f", "client.search")
+rex.bind("ctrl+;>[", "pane.copy_mode")
 
 rex.bind("alt+p", "client.palette.toggle")
+rex.bind("alt+.", "client.config.reload")
 rex.bind("alt+,", "client.settings")
 rex.bind("alt+b", "client.sidebar.toggle")
 
