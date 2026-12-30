@@ -13,6 +13,7 @@ spawn-at-startup "noctalia"
 
 spawn-at-startup "zen-browser"
 spawn-at-startup "ghostty"
+spawn-at-startup "rex" "server" "run"
 
 hotkey-overlay {
   skip-at-startup
@@ -89,7 +90,7 @@ input {
 
 layout {
   gaps 5
-  center-focused-column "never"
+  center-focused-column "always"
   default-column-display "tabbed"
   default-column-width { proportion 0.33333; }
   preset-column-widths {
